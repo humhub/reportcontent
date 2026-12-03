@@ -40,9 +40,6 @@ class Events
     {
         if ($event->is(VueExtensions::COMMENT)) {
             ReportContentVueAsset::register($event->view);
-            $event->view->registerJsConfig('reportcontent', [
-                'text' => ['report' => Yii::t('ReportcontentModule.base', 'Report')],
-            ]);
         }
     }
 

@@ -7,7 +7,8 @@
   "use strict";
   vue.registerMenuEntry("comment.controls", {
     id: "report",
-    label: () => vue.getConfig("reportcontent").text.report,
+    label: () => vue.i18n.t("ReportcontentModule.base", "Report"),
+    i18nCategories: ["ReportcontentModule.base"],
     icon: "flag",
     sortOrder: 1e3,
     condition: ({ comment }) => {
