@@ -2,6 +2,7 @@
 
 use humhub\commands\IntegrityController;
 use humhub\components\ActiveRecord;
+use humhub\components\VueExtensions;
 use humhub\modules\admin\widgets\AdminMenu;
 use humhub\modules\comment\models\Comment;
 use humhub\modules\content\models\Content;
@@ -16,6 +17,7 @@ return [
     'namespace' => 'humhub\modules\reportcontent',
     'events' => [
         [WallEntryControls::class, WallEntryControls::EVENT_INIT, [Events::class, 'onWallEntryControlsInit']],
+        [VueExtensions::class, VueExtensions::EVENT_REGISTER, [Events::class, 'onVueExtensionsRegister']],
         [AdminMenu::class, AdminMenu::EVENT_INIT, [Events::class, 'onAdminMenuInit']],
         [HeaderControlsMenu::class, HeaderControlsMenu::EVENT_INIT, [Events::class, 'onSpaceAdminMenuInit']],
         [IntegrityController::class, IntegrityController::EVENT_ON_RUN, [Events::class, 'onIntegrityCheck']],

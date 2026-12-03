@@ -3,6 +3,8 @@
 namespace humhub\modules\reportcontent;
 
 use humhub\commands\IntegrityController;
+use humhub\components\VueExtensions;
+use humhub\events\VueExtensionsEvent;
 use humhub\helpers\ControllerHelper;
 use humhub\modules\admin\widgets\AdminMenu;
 use humhub\modules\comment\models\Comment;
@@ -26,15 +28,22 @@ class Events
         /* @var WallEntryControls $controls */
         $controls = $event->sender;
 
-        // Wall entries come with comments: provides the "Report" entry of the comment menu (Vue)
-        ReportContentVueAsset::register($controls->view);
-        $controls->view->registerJsConfig('reportcontent', [
-            'text' => ['report' => Yii::t('ReportcontentModule.base', 'Report')],
-        ]);
-
         $controls->addWidget(widgets\ReportContentLink::class, [
             'record' => $controls->object,
         ]);
+    }
+
+    /**
+     * Comments on the page: provides the "Report" entry of the comment menu (Vue)
+     */
+    public static function onVueExtensionsRegister(VueExtensionsEvent $event): void
+    {
+        if ($event->is(VueExtensions::COMMENT)) {
+            ReportContentVueAsset::register($event->view);
+            $event->view->registerJsConfig('reportcontent', [
+                'text' => ['report' => Yii::t('ReportcontentModule.base', 'Report')],
+            ]);
+        }
     }
 
     public static function onAdminMenuInit($event)
