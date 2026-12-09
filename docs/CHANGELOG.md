@@ -3,6 +3,7 @@ Changelog
 
 1.4.0 (Unreleased)
 ------------------
+- Chg: Vue bundle rebuilt for the ES module runtime of the core 1.20, with its manifest (humhub/humhub#8878)
 - Enh: Cards instead of Bootstrap 3 panels of the core 1.20 (humhub/humhub#8777)
 - Enh #109: Compatibility with HumHub 1.20, notification ported to the new notification API
 - Fix #109: "Report" entry of the comment menu restored (comment menu is a Vue component since HumHub 1.20)
