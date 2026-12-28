@@ -31,7 +31,7 @@ class ReportContentCest
         $I->waitForText('on your mind');
         $I->amGoingTo('report the new post as another member');
         $I->waitForElementVisible('.wall-entry');
-        $I->jsClick('.wall-entry .dropdown-toggle');
+        $I->jsClick('.wall-entry .preferences .btn');
         $I->wait(1);
         $I->click('Report');
         $I->waitForElementVisible('#reportcontent-reason');
@@ -62,8 +62,8 @@ class ReportContentCest
          */
         $I->amGoingTo('delete the post after review');
         $I->jsClick('a[data-bs-title="Review"]');
-        $I->waitForElement('.dropdown-toggle[aria-label="Toggle stream entry menu"]');
-        $I->jsClick('.dropdown-toggle[aria-label="Toggle stream entry menu"]');
+        $I->waitForElement('.preferences .btn[aria-label="Toggle stream entry menu"]');
+        $I->jsClick('.preferences .btn[aria-label="Toggle stream entry menu"]');
         $I->click('Delete');
 
         $I->waitForText('Delete content?');
@@ -92,7 +92,7 @@ class ReportContentCest
         $I->amOnSpace3();
         $I->amGoingTo('report the new post as another member');
         $I->waitForElementVisible('.wall-entry');
-        $I->jsClick('.wall-entry .dropdown-toggle');
+        $I->jsClick('.wall-entry .preferences .btn');
         $I->wait(1);
         $I->click('Report');
         $I->waitForElementVisible('#reportcontent-reason');
@@ -150,7 +150,7 @@ class ReportContentCest
         $I->amUser2(true);
         $I->amOnSpace4();
         $I->wait(5);
-        $I->jsClick('.wall-entry .dropdown-toggle');
+        $I->jsClick('.wall-entry .preferences .btn');
         $I->wait(1);
         $I->click('Report');
         $I->waitForElementVisible('#reportcontent-reason');
@@ -218,7 +218,7 @@ class ReportContentCest
 
         $I->amGoingTo('report the insulting post');
         $I->waitForElementVisible('.wall-entry');
-        $I->jsClick('.wall-entry .dropdown-toggle');
+        $I->jsClick('.wall-entry .preferences .btn');
         $I->wait(1);
         $I->click('Report');
         $I->waitForElementVisible('#reportcontent-reason');
@@ -244,7 +244,7 @@ class ReportContentCest
         $I->jsClick('a[data-bs-title="Review"]');
         $I->waitForText('Some bad words');
         $I->wait(2);
-        $I->jsClick('.dropdown-toggle[aria-label="Toggle stream entry menu"]');
+        $I->jsClick('.preferences .btn[aria-label="Toggle stream entry menu"]');
         $I->click('Delete');
         $I->waitForText('Delete content?');
         $I->jsClick('[for=admindeletecontentform-notify]');

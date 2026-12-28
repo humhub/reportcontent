@@ -27,7 +27,7 @@ class ReportCommentCest
         // The comment menu toggle is hidden until the comment is hovered
         $I->moveMouseOver($commentEntry);
         $I->wait(1);
-        $I->click('.preferences .dropdown-toggle', $commentEntry);
+        $I->click('.preferences .btn', $commentEntry);
         $I->wait(1);
         $I->click('Report', $commentEntry);
         $I->waitForElementVisible('#reportcontent-reason');
